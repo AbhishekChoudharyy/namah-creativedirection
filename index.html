@@ -3297,6 +3297,29 @@
       });
     })();
 
+    // Expandable cards logic (Accordion behavior per section)
+    function toggleExpand(element) {
+      const section = element.closest('.section');
+      if (section) {
+        const cards = section.querySelectorAll('.expandable-card');
+        const isActive = element.classList.contains('active');
+        cards.forEach(card => {
+          card.classList.remove('active');
+        });
+        if (!isActive) {
+          element.classList.add('active');
+        }
+      } else {
+        element.classList.toggle('active');
+      }
+    }
+
+    // Expandable section accordion logic
+    function toggleSectionAccordion(element) {
+      const parent = element.parentElement;
+      parent.classList.toggle('active');
+    }
+
     // Intercept navigation clicks to auto-expand targeted accordions
     document.querySelectorAll('a[href^="#"]').forEach(item => {
       item.addEventListener('click', (e) => {
