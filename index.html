@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WEBDRAVE | DIGITAL EXPERIENCE PROPOSAL</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Digital Experience Proposal prepared by WebDrave. Validity: 15 Days.">
+  
+  <!-- Open Graph / Facebook / WhatsApp Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WEBDRAVE | DIGITAL EXPERIENCE PROPOSAL">
+  <meta property="og:description" content="Digital Experience Proposal prepared by WebDrave. Validity: 15 Days.">
+  <!-- jsDelivr serves the logo with correct MIME types and headers. No space in URL ensures compatibility. -->
+  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/AbhishekChoudharyy/Digital-Brand-Proposal@main/logo.png">
+  <meta property="og:image:secure_url" content="https://cdn.jsdelivr.net/gh/AbhishekChoudharyy/Digital-Brand-Proposal@main/logo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
+  
+  <!-- Twitter Share Preview -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="WEBDRAVE | DIGITAL EXPERIENCE PROPOSAL">
+  <meta name="twitter:description" content="Digital Experience Proposal prepared by WebDrave. Validity: 15 Days.">
+  <meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/AbhishekChoudharyy/Digital-Brand-Proposal@main/logo.png">
+
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --surface: #111111;
+      --surface2: #161616;
+      --border: #1e1e1e;
+      --red: #ed1b24;
+      --red-dim: #9c1218;
+      --white: #f0ede8;
+      --muted: #aaaaaa;
+      --muted2: #444444;
+      --mono: 'Share Tech Mono', monospace;
+      --display: 'Bebas Neue', sans-serif;
+      --body: 'Barlow', sans-serif;
+      --condensed: 'Barlow Condensed', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--body);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── TOP CHROME ── */
+    .chrome-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: rgba(10, 10, 10, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .chrome-brand {
+      font-family: var(--display);
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      color: var(--white);
+    }
+
+    .chrome-slash {
+      color: var(--muted2);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .chrome-doc {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .chrome-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .chrome-right {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* hamburger toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 20px;
+      height: 14px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 110;
+    }
+
+    .menu-toggle .bar {
+      width: 100%;
+      height: 2px;
+      background-color: var(--white);
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.active .bar:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active .bar:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 44px;
+      bottom: 0;
+      width: 200px;
+      background: rgba(10, 10, 10, 0.95);
+      border-right: 1px solid var(--border);
+      padding: 32px 0;
+      overflow-y: auto;
+      z-index: 50;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--red-dim);
+    }
+
+    .sidebar-section {
+      margin-bottom: 28px;
+      padding: 0 20px;
+    }
+
+    .sidebar-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-item {
+      display: block;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 0;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .sidebar-item:hover {
+      color: var(--white);
+    }
+
+    .sidebar-item .num {
+      color: var(--red-dim);
+      margin-right: 6px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      margin-left: 200px;
+      padding-top: 44px;
+    }
+
+    /* ── HERO COVER ── */
+    .cover {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px 60px;
+      position: relative;
+      border-right: 1px solid var(--border);
+    }
+
+    .cover-eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .cover-title {
+      font-family: var(--display);
+      font-size: clamp(64px, 7vw, 110px);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .cover-title .accent {
+      color: var(--red);
+    }
+
+    .cover-subtitle {
+      font-family: var(--condensed);
+      font-size: 20px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 48px;
+      font-weight: 400;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      border: 1px solid var(--border);
+    }
+
+    .cover-meta-item {
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .cover-meta-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cover-meta-value {
+      font-family: var(--condensed);
+      font-size: 15px;
+      color: var(--white);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .cover-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px;
+      position: relative;
+    }
+
+    .cover-right-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .prepared-block {
+      margin-bottom: 48px;
+    }
+
+    .prepared-for-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .prepared-for-name {
+      font-family: var(--display);
+      font-size: 42px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .prepared-by-name {
+      font-family: var(--display);
+      font-size: 42px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--red);
+    }
+
+    .prepared-tagline {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-top: 8px;
+    }
+
+    .divider-line {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 40px 0;
+    }
+
+    .cover-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cover-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-link span {
+      color: var(--red);
+    }
+
+    .cover-link a {
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border 0.2s;
+    }
+
+    .cover-link a:hover {
+      border-bottom-color: var(--red);
+    }
+
+    /* VERTICAL LINES */
+    .cover::after {
+      content: 'WEBDRAVE PREMIUM BRAND EXPERIENCE PROPOSAL - 2026';
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted2);
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+    }
+
+    /* ── SECTION SHELL ── */
+    .section {
+      padding: 80px 60px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--red);
+      letter-spacing: 0.1em;
+      padding-top: 6px;
+      min-width: 32px;
+    }
+
+    .section-title-wrap {}
+
+    .section-part {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-part::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(40px, 4vw, 64px);
+      letter-spacing: 0.03em;
+      line-height: 0.95;
+      color: var(--white);
+    }
+
+    .section-badge {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border: 1px solid var(--muted2);
+      color: var(--muted);
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .section-badge.red {
+      border-color: var(--red-dim);
+      color: var(--red);
+    }
+
+    /* BODY TEXT */
+    .body-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(240, 237, 232, 0.75);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .body-text strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ── EXPANDABLE SYSTEM ── */
+    .expandable-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 0.3s, border-color 0.3s;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .expandable-card:hover {
+      background: var(--surface2);
+      border-color: var(--red-dim);
+    }
+
+    .expandable-card-header {
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .expandable-card-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .expandable-card-id {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 0.12em;
+    }
+
+    .expandable-card-title {
+      font-family: var(--condensed);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .expand-indicator {
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .expandable-card:hover .expand-indicator {
+      color: var(--red);
+      border-color: var(--red-dim);
+    }
+
+    .expandable-card.active .expand-indicator {
+      transform: rotate(45deg);
+      color: var(--red);
+      background: rgba(237, 27, 36, 0.05);
+      border-color: var(--red);
+    }
+
+    .expandable-card-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    .expandable-card.active .expandable-card-body {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+
+    .expandable-card-content {
+      overflow: hidden;
+      min-height: 0;
+      padding: 0 28px;
+      border-top: 1px solid transparent;
+      transition: padding 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+    }
+
+    .expandable-card.active .expandable-card-content {
+      border-top-color: var(--border);
+      padding: 20px 28px 24px 28px;
+    }
+
+    /* PRICING DETAILS POPOUT CARD */
+    .pricing-popout-card {
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(237, 27, 36, 0.08) 0%, rgba(22, 22, 22, 0.95) 100%) !important;
+      border: 1px dashed var(--red) !important;
+      box-shadow: 0 0 15px rgba(237, 27, 36, 0.1);
+      position: relative;
+      border-radius: 4px;
+      transition: all 0.3s ease !important;
+    }
+
+    .pricing-popout-card:hover {
+      background: linear-gradient(135deg, rgba(237, 27, 36, 0.15) 0%, rgba(26, 26, 26, 0.98) 100%) !important;
+      border-color: var(--red) !important;
+      border-style: solid !important;
+      box-shadow: 0 0 25px rgba(237, 27, 36, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .pricing-popout-card.active {
+      background: var(--surface2) !important;
+      border: 1px solid var(--red) !important;
+      box-shadow: 0 0 20px rgba(237, 27, 36, 0.2);
+      transform: none !important;
+    }
+
+    .pricing-popout-card .expandable-card-content {
+      padding: 0 20px !important;
+      border-top: 1px solid transparent;
+    }
+
+    .pricing-popout-card.active .expandable-card-content {
+      border-top-color: var(--border) !important;
+      padding: 16px 20px 20px 20px !important;
+    }
+
+    /* Pulsing animation for the interactive indicator */
+    .pulse-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background-color: var(--red);
+      border-radius: 50%;
+      margin-right: 10px;
+      vertical-align: middle;
+      animation: pulseGlow 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        transform: scale(0.8);
+        box-shadow: 0 0 0 0 rgba(237, 27, 36, 0.8);
+      }
+
+      70% {
+        transform: scale(1.2);
+        box-shadow: 0 0 0 6px rgba(237, 27, 36, 0);
+      }
+
+      100% {
+        transform: scale(0.8);
+        box-shadow: 0 0 0 0 rgba(237, 27, 36, 0);
+      }
+    }
+
+    /* ACCEPT BUTTON */
+    .accept-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--condensed);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--red);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(237, 27, 36, 0.2);
+    }
+
+    .accept-btn:hover {
+      background: transparent;
+      color: var(--red);
+      box-shadow: 0 0 30px rgba(237, 27, 36, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .accept-btn svg {
+      transition: transform 0.3s ease;
+    }
+
+    .accept-btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* ACCORDION WRAPPERS */
+    .expandable-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+      align-items: start;
+    }
+
+    .expandable-grid.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .expandable-grid.one-col {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    /* LIST STYLES */
+    .doc-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .doc-list li {
+      font-family: var(--body);
+      font-size: 14px;
+      color: rgba(240, 237, 232, 0.85);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.6;
+    }
+
+    .doc-list li::before {
+      content: '◈';
+      color: var(--red);
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* EXPANDABLE SECTION ACCORDIONS (for larger sections) */
+    .section-accordion {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 20px;
+    }
+
+    .section-accordion-header {
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: var(--surface2);
+      user-select: none;
+    }
+
+    .section-accordion-title {
+      font-family: var(--condensed);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .section-accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    .section-accordion.active .section-accordion-body {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+
+    .section-accordion-content {
+      overflow: hidden;
+      min-height: 0;
+      padding: 0 28px;
+      transition: padding 0.4s;
+    }
+
+    .section-accordion.active .section-accordion-content {
+      padding: 32px 28px;
+    }
+
+    /* SERVICES TABLE WRAPER */
+    .services-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .services-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .services-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: left;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+
+    .services-table th:first-child {
+      color: var(--red);
+    }
+
+    .services-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: top;
+      color: rgba(240, 237, 232, 0.9);
+    }
+
+    .services-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .services-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 2px 7px;
+      text-transform: uppercase;
+    }
+
+    .tag-red {
+      border: 1px solid var(--red);
+      color: var(--red);
+    }
+
+    .tag-gray {
+      border: 1px solid var(--muted2);
+      color: var(--muted);
+    }
+
+    /* ── PHASES ── */
+    .phases-wrap {
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .phases-wrap::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .phase-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 32px;
+      margin-bottom: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 32px 28px 0;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .phase-item:hover {
+      background: var(--surface2);
+    }
+
+    .phase-num-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+      padding-left: 28px;
+    }
+
+    .phase-circle {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--red);
+      flex-shrink: 0;
+      background: var(--black);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .phase-item.active .phase-circle {
+      background-color: var(--red);
+      color: var(--white);
+    }
+
+    .phase-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phase-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .phase-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .phase-title {
+      font-family: var(--condensed);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 0;
+    }
+
+    .phase-list li {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .phase-collapsible {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    .phase-item.active .phase-collapsible {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+
+    .phase-collapsible-inner {
+      overflow: hidden;
+      min-height: 0;
+      padding-top: 0;
+      transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .phase-item.active .phase-collapsible-inner {
+      padding-top: 12px;
+    }
+
+    /* ── INVESTMENT HERO ── */
+    .investment-hero {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .investment-main {
+      padding: 56px 48px;
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .investment-main::before {
+      content: '₹';
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      font-family: var(--display);
+      font-size: 200px;
+      color: var(--red);
+      opacity: 0.04;
+      line-height: 1;
+    }
+
+    .investment-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .investment-amount {
+      font-family: var(--display);
+      font-size: 80px;
+      line-height: 1;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .investment-amount span {
+      font-size: 32px;
+      color: var(--red);
+      vertical-align: super;
+    }
+
+    .investment-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-top: 12px;
+    }
+
+    .investment-side {
+      padding: 40px;
+    }
+
+    .payment-block {
+      margin-bottom: 32px;
+    }
+
+    .payment-bar {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .payment-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: var(--red);
+      width: 50%;
+    }
+
+    .payment-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .payment-item:last-child {
+      border-bottom: none;
+    }
+
+    .payment-title {
+      font-family: var(--condensed);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .payment-desc {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .payment-pct {
+      font-family: var(--display);
+      font-size: 40px;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    /* ── TIMELINE BLOCK ── */
+    .timeline-block {
+      margin-top: 40px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .timeline-header {
+      background: var(--surface);
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .timeline-header-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .timeline-weeks {
+      font-family: var(--display);
+      font-size: 48px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .timeline-weeks span {
+      color: var(--red);
+    }
+
+    /* ── INTRO BLOCK ── */
+    .intro-block {
+      border-left: 2px solid var(--red);
+      padding: 20px 28px;
+      background: rgba(237, 27, 36, 0.03);
+      margin-bottom: 32px;
+    }
+
+    .intro-block p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(240, 237, 232, 0.85);
+    }
+
+    .intro-block strong {
+      color: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 60px;
+      background: radial-gradient(circle at 50% 100%, rgba(237, 27, 36, 0.08) 0%, var(--surface) 70%);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-svg {
+      display: block;
+      max-width: 220px;
+      margin: 0 auto;
+      opacity: 0.15;
+      transition: opacity 0.3s;
+    }
+
+    .footer-svg:hover {
+      opacity: 0.35;
+    }
+
+    .footer-brand {
+      font-family: var(--display);
+      font-size: 36px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-tagline {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-link {
+      display: block;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--white);
+    }
+
+    .footer-note-text {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+    }
+
+    .footer-note-text span {
+      display: block;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-note-text span::before {
+      content: '- ';
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      padding: 16px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--black);
+    }
+
+    .footer-bottom-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted2);
+      letter-spacing: 0.1em;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--red-dim);
+    }
+
+    /* ── RESPONSIVE DESIGN (MEDIA QUERIES) ── */
+    @media (max-width: 1024px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .chrome-right {
+        display: none;
+      }
+
+      .chrome-left .chrome-doc,
+      .chrome-left .chrome-slash,
+      .chrome-left .chrome-badge {
+        display: none;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        width: 260px;
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(20px);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.6);
+        border-right: 1px solid var(--border);
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .cover {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .cover-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 100px 24px 60px 24px;
+      }
+
+      .cover-right {
+        padding: 60px 24px;
+      }
+
+      .cover::after {
+        display: none;
+      }
+
+      .section {
+        padding: 60px 24px;
+      }
+
+      .expandable-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .expandable-grid.three-col {
+        grid-template-columns: 1fr;
+      }
+
+      .investment-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .investment-main {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 40px 24px;
+      }
+
+      .investment-side {
+        padding: 40px 24px;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 40px 24px;
+      }
+
+      .footer-center-col {
+        display: none;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 20px 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section-header {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .section-badge {
+        margin-left: 0;
+      }
+
+      .cover-title {
+        font-size: clamp(48px, 12vw, 72px);
+      }
+
+      .cover-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prepared-for-name,
+      .prepared-by-name {
+        font-size: 32px;
+      }
+
+      .phase-item {
+        grid-template-columns: 44px 1fr;
+        gap: 16px;
+        padding: 20px 16px 20px 0;
+      }
+
+      .phase-num-col {
+        padding-left: 16px;
+      }
+
+      .phases-wrap::before {
+        left: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP CHROME -->
+  <div class="chrome-bar">
+    <div class="chrome-left">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <img src="logo.png" alt="WebDrave Logo"
+          style="height: 18px; width: auto; object-fit: contain; display: block;">
+      </div>
+      <span class="chrome-slash">/</span>
+      <span class="chrome-doc">DIGITAL EXPERIENCE PROPOSAL</span>
+      <span class="chrome-slash">/</span>
+      <span class="chrome-badge">● CONFIDENTIAL</span>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle Menu" id="menu-toggle">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Overview</div>
+      <a class="sidebar-item" href="#cover"><span class="num">00</span>Cover Page</a>
+      <a class="sidebar-item" href="#packages"><span class="num">01</span>Proposal Options</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Scope of Work</div>
+      <a class="sidebar-item" href="#scope-opt01"><span class="num">02</span>Static Experience</a>
+      <a class="sidebar-item" href="#scope-opt02"><span class="num">03</span>Immersive 3D</a>
+      <a class="sidebar-item" href="#scope-opt03"><span class="num">04</span>CMS Experience</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tech & Details</div>
+      <a class="sidebar-item" href="#tech-stack"><span class="num">05</span>Tech Ecosystem</a>
+      <a class="sidebar-item" href="#commercials"><span class="num">06</span>Commercial Terms</a>
+      <a class="sidebar-item" href="#dependencies-exclusions"><span class="num">07</span>Dependencies & Exclusions</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Addons & Legal</div>
+      <a class="sidebar-item" href="#optional-services"><span class="num">08</span>Optional Services</a>
+      <a class="sidebar-item" href="#terms"><span class="num">09</span>Terms & Conditions</a>
+      <a class="sidebar-item" href="#acceptance"><span class="num">10</span>Acceptance</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- COVER -->
+    <section class="cover" id="cover">
+      <div class="cover-left" style="justify-content: center;">
+        <div class="cover-eyebrow">Digital Experience Proposal</div>
+        <div class="cover-title">DIGITAL EXPERIENCE<br><span class="accent">PROPOSAL</span></div>
+        <div class="cover-subtitle">Premium Brand Experience Website</div>
+        <div class="cover-meta-grid">
+          <div class="cover-meta-item">
+            <div class="cover-meta-label">Proposal Validity</div>
+            <div class="cover-meta-value">15 Days</div>
+          </div>
+          <div class="cover-meta-item">
+            <div class="cover-meta-label">Currency</div>
+            <div class="cover-meta-value">INR (₹)</div>
+          </div>
+        </div>
+      </div>
+      <div class="cover-right">
+        <div class="prepared-block">
+          <div class="prepared-for-label">Proposal For</div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="height: 48px; width: 48px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: var(--surface2); box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);">
+              <span style="font-family: var(--mono); color: var(--red); font-size: 14px; font-weight: bold;">VC</span>
+            </div>
+            <div class="prepared-for-name" style="font-size: 26px; line-height: 1.2;">Creative Brands</div>
+          </div>
+        </div>
+        <div class="divider-line"></div>
+        <div class="prepared-block">
+          <div class="prepared-for-label">Prepared By</div>
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 8px;">
+            <img src="logo.png" alt="WebDrave Logo"
+              style="height: 38px; width: auto; object-fit: contain; display: block;">
+          </div>
+          <div class="prepared-tagline" style="margin-top: 10px;">Designing Premium Digital Experiences That Elevate Brands</div>
+        </div>
+        <div class="divider-line"></div>
+        
+        <!-- PROMINENT FIRST PAGE LINKS -->
+        <div class="cover-links" style="margin-top: 10px; display: grid; grid-template-columns: 1fr; gap: 12px;">
+          <!-- LINKTREE -->
+          <a href="https://tr.ee/lOdO93" target="_blank" style="text-decoration: none; display: block;">
+            <div class="cover-link" style="border: 1px solid var(--border); padding: 12px 16px; background: var(--surface); display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">
+              <span style="color: var(--red); font-size: 11px; font-weight: 600; font-family: var(--mono); letter-spacing: 0.1em;">LINKTREE</span>
+              <span style="color: var(--white); font-size: 13px; font-family: var(--mono);">tr.ee/lOdO93</span>
+            </div>
+          </a>
+          <!-- PORTFOLIO PDF -->
+          <a href="https://drive.google.com/file/d/1qU7DV0qsGTSqL1i0LDKRb5ewDjjUt7vL/view" target="_blank" style="text-decoration: none; display: block;">
+            <div class="cover-link" style="border: 1px solid var(--border); padding: 12px 16px; background: var(--surface); display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">
+              <span style="color: var(--red); font-size: 11px; font-weight: 600; font-family: var(--mono); letter-spacing: 0.1em;">PORTFOLIO PDF</span>
+              <span style="color: var(--white); font-size: 13px; font-family: var(--mono); display: flex; align-items: center; gap: 6px;">
+                Download PDF
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </span>
+            </div>
+          </a>
+          <!-- DOCS & SAMPLES -->
+          <a href="https://docs.google.com/document/d/1vW3GT8To3a-9LjGVSIyZJ-EC6-jOfuyHDx6o8jhxRFc/edit?usp=sharing" target="_blank" style="text-decoration: none; display: block;">
+            <div class="cover-link" style="border: 1px solid var(--border); padding: 12px 16px; background: var(--surface); display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border)'">
+              <span style="color: var(--red); font-size: 11px; font-weight: 600; font-family: var(--mono); letter-spacing: 0.1em;">WORKS</span>
+              <span style="color: var(--white); font-size: 13px; font-family: var(--mono);">See Our Works</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSAL OPTIONS -->
+    <section class="section" id="packages">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part One</div>
+          <div class="section-title">PROPOSAL OPTIONS</div>
+        </div>
+        <div class="section-badge red">OPTIONS</div>
+      </div>
+      
+      <div class="body-text">
+        We offer three premium custom paths tailored to build an outstanding digital brand presence:
+      </div>
+
+      <div class="expandable-grid three-col">
+        <!-- OPTION 01 CARD -->
+        <div class="expandable-card active" style="cursor: default;">
+          <div class="expandable-card-header" style="background: var(--surface2); padding: 28px;">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">OPTION 01</div>
+              <div class="expandable-card-title" style="font-size: 20px; font-family: var(--condensed); font-weight: 700;">Static Brand Experience</div>
+              <div style="font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; margin-top: 4px;">Premium Static Showcase</div>
+            </div>
+          </div>
+          <div style="padding: 28px; border-top: 1px solid var(--border);">
+            <div style="font-family: var(--display); font-size: 54px; color: var(--white); margin-bottom: 8px;">
+              ₹70,000
+            </div>
+            <div style="font-family: var(--mono); font-size: 12px; color: var(--red); letter-spacing: 0.1em; margin-bottom: 20px; text-transform: uppercase;">
+              TIMELINE: 3–4 WEEKS
+            </div>
+            <div style="margin-bottom: 16px;">
+              <span style="font-family: var(--mono); font-size: 10px; color: var(--red); text-transform: uppercase; display: block; margin-bottom: 4px;">BEST FOR</span>
+              <p style="font-size: 13px; line-height: 1.5; color: var(--white); font-weight: 500;">
+                Businesses looking for a premium digital presence with a fast, responsive and professionally crafted showcasing website.
+              </p>
+            </div>
+            <div style="margin-bottom: 24px;">
+              <span style="font-family: var(--mono); font-size: 10px; color: var(--red); text-transform: uppercase; display: block; margin-bottom: 4px;">OVERVIEW</span>
+              <p style="font-size: 13px; line-height: 1.5; color: var(--muted);">
+                A custom-designed static website focused on premium branding, responsive user experience, modern layouts and optimized performance to establish a strong online presence.
+              </p>
+            </div>
+            <a href="#scope-opt01" style="color: var(--red); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 6px;">
+              VIEW SCOPE OF WORK →
+            </a>
+          </div>
+        </div>
+
+        <!-- OPTION 02 CARD -->
+        <div class="expandable-card active" style="cursor: default; border-color: var(--red);">
+          <div class="expandable-card-header" style="background: rgba(237, 27, 36, 0.05); padding: 28px;">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id" style="color: var(--red);">OPTION 02</div>
+              <div class="expandable-card-title" style="font-size: 20px; font-family: var(--condensed); font-weight: 700;">Immersive 3D Experience</div>
+              <div style="font-family: var(--mono); font-size: 11px; color: var(--red); text-transform: uppercase; margin-top: 4px;">Premium Motion & 3D Showcase</div>
+            </div>
+          </div>
+          <div style="padding: 28px; border-top: 1px solid var(--border);">
+            <div style="font-family: var(--display); font-size: 54px; color: var(--white); margin-bottom: 8px;">
+              ₹1,50,000
+            </div>
+            <div style="font-family: var(--mono); font-size: 12px; color: var(--red); letter-spacing: 0.1em; margin-bottom: 20px; text-transform: uppercase;">
+              TIMELINE: 3–4 WEEKS
+            </div>
+            <div style="margin-bottom: 16px;">
+              <span style="font-family: var(--mono); font-size: 10px; color: var(--red); text-transform: uppercase; display: block; margin-bottom: 4px;">BEST FOR</span>
+              <p style="font-size: 13px; line-height: 1.5; color: var(--white); font-weight: 500;">
+                Brands looking to create a memorable, interactive and visually immersive digital experience inspired by award-winning websites.
+              </p>
+            </div>
+            <div style="margin-bottom: 24px;">
+              <span style="font-family: var(--mono); font-size: 10px; color: var(--red); text-transform: uppercase; display: block; margin-bottom: 4px;">OVERVIEW</span>
+              <p style="font-size: 13px; line-height: 1.5; color: var(--muted);">
+                A high-end immersive website featuring advanced animations, cinematic storytelling and interactive user experiences designed to elevate brand perception and engagement.
+              </p>
+            </div>
+            <a href="#scope-opt02" style="color: var(--red); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 6px;">
+              VIEW SCOPE OF WORK →
+            </a>
+          </div>
+        </div>
+
+        <!-- OPTION 03 CARD -->
+        <div class="expandable-card active" style="cursor: default;">
+          <div class="expandable-card-header" style="background: var(--surface2); padding: 28px;">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">OPTION 03</div>
+              <div class="expandable-card-title" style="font-size: 20px; font-family: var(--condensed); font-weight: 700;">CMS Brand Experience</div>
+              <div style="font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; margin-top: 4px;">Premium Brand Experience with CMS</div>
+            </div>
+          </div>
+          <div style="padding: 28px; border-top: 1px solid var(--border);">
+            <div style="font-family: var(--display); font-size: 54px; color: var(--white); margin-bottom: 8px;">
+              ₹2,00,000
+            </div>
+            <div style="font-family: var(--mono); font-size: 12px; color: var(--red); letter-spacing: 0.1em; margin-bottom: 20px; text-transform: uppercase;">
+              TIMELINE: 6–8 WEEKS
+            </div>
+            <div style="margin-bottom: 16px;">
+              <span style="font-family: var(--mono); font-size: 10px; color: var(--red); text-transform: uppercase; display: block; margin-bottom: 4px;">BEST FOR</span>
+              <p style="font-size: 13px; line-height: 1.5; color: var(--white); font-weight: 500;">
+                Growing businesses that require complete control over website content while maintaining a premium digital experience.
+              </p>
+            </div>
+            <div style="margin-bottom: 24px;">
+              <span style="font-family: var(--mono); font-size: 10px; color: var(--red); text-transform: uppercase; display: block; margin-bottom: 4px;">OVERVIEW</span>
+              <p style="font-size: 13px; line-height: 1.5; color: var(--muted);">
+                A fully custom premium website integrated with a secure Content Management System, allowing effortless management of website content, blogs, portfolios and media without technical expertise.
+              </p>
+            </div>
+            <a href="#scope-opt03" style="color: var(--red); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 6px;">
+              VIEW SCOPE OF WORK →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION 01 SCOPE -->
+    <section class="section" id="scope-opt01">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Two</div>
+          <div class="section-title">OPTION 01: STATIC BRAND EXPERIENCE</div>
+        </div>
+        <div class="section-badge">STATIC SCOPE</div>
+      </div>
+
+      <div class="body-text">
+        Explore the step-by-step development process and scope of work modules for the Static Brand Experience:
+      </div>
+
+      <div class="expandable-grid one-col">
+        <!-- Discovery & Planning -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 01</div>
+              <div class="expandable-card-title">Discovery & Planning</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Requirement Gathering</li>
+                <li>Business Consultation</li>
+                <li>Website Planning</li>
+                <li>Information Architecture</li>
+                <li>Content Structure Planning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 02</div>
+              <div class="expandable-card-title">Design</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Premium Custom Website Design</li>
+                <li>Brand-Focused UI/UX</li>
+                <li>Responsive Design</li>
+                <li>Modern Layout System</li>
+                <li>Conversion-Oriented Design</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Development -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 03</div>
+              <div class="expandable-card-title">Development</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Fully Responsive Website</li>
+                <li>High Performance Development</li>
+                <li>SEO Friendly Structure</li>
+                <li>Contact Form Integration</li>
+                <li>WhatsApp Integration</li>
+                <li>Social Media Integration</li>
+                <li>Google Maps Integration</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quality Assurance -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 04</div>
+              <div class="expandable-card-title">Quality Assurance</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Cross Browser Testing</li>
+                <li>Responsive Testing</li>
+                <li>Performance Optimization</li>
+                <li>Final Website Review</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 05</div>
+              <div class="expandable-card-title">Deliverables & Timeline</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Premium Static Website</li>
+                <li>Source Code</li>
+                <li>Deployment Assistance</li>
+                <li>Technical Documentation</li>
+                <li>Basic SEO Setup</li>
+                <li>30 Days Complimentary Support</li>
+              </ul>
+              <div style="margin-top: 16px; padding: 12px 16px; background: rgba(255, 255, 255, 0.02); border-left: 2px solid var(--red); font-family: var(--mono); font-size: 13px;">
+                DELIVERY TIMELINE: <strong style="color: var(--white);">3–4 Weeks</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION 02 SCOPE -->
+    <section class="section" id="scope-opt02">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Three</div>
+          <div class="section-title">OPTION 02: IMMERSIVE 3D EXPERIENCE</div>
+        </div>
+        <div class="section-badge red">3D SCOPE</div>
+      </div>
+
+      <div class="body-text">
+        Explore the step-by-step development process and scope of work modules for the Immersive 3D Experience:
+      </div>
+
+      <div class="expandable-grid one-col">
+        <!-- Discovery & Creative Direction -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 01</div>
+              <div class="expandable-card-title">Discovery & Creative Direction</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Brand Discovery</li>
+                <li>Creative Consultation</li>
+                <li>Experience Strategy</li>
+                <li>Storytelling Framework</li>
+                <li>User Journey Planning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Design -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 02</div>
+              <div class="expandable-card-title">Experience Design</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Premium Custom Interface Design</li>
+                <li>Immersive Visual Direction</li>
+                <li>Interactive User Experience</li>
+                <li>Motion-Based Navigation</li>
+                <li>Cinematic Layout Design</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Development -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 03</div>
+              <div class="expandable-card-title">Interactive Development</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Immersive Scroll Experience</li>
+                <li>Advanced Motion Effects</li>
+                <li>Interactive Elements</li>
+                <li>Smooth Page Transitions</li>
+                <li>Premium Micro Interactions</li>
+                <li>Optimized Performance</li>
+                <li>Responsive Experience</li>
+                <li>Contact & Lead Forms</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Experience -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 04</div>
+              <div class="expandable-card-title">Visual Experience</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Motion Graphics Integration</li>
+                <li>Interactive Sections</li>
+                <li>High-End Transition Effects</li>
+                <li>Premium Loading Experience</li>
+                <li>Scroll-Based Storytelling</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quality Assurance -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 05</div>
+              <div class="expandable-card-title">Quality Assurance</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Cross Device Testing</li>
+                <li>Performance Optimization</li>
+                <li>Browser Compatibility</li>
+                <li>Final Quality Review</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 06</div>
+              <div class="expandable-card-title">Deliverables & Timeline</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Immersive Premium Website</li>
+                <li>Source Code</li>
+                <li>Deployment Assistance</li>
+                <li>Technical Documentation</li>
+                <li>Performance Optimization</li>
+                <li>30 Days Complimentary Support</li>
+              </ul>
+              <div style="margin-top: 16px; padding: 12px 16px; background: rgba(255, 255, 255, 0.02); border-left: 2px solid var(--red); font-family: var(--mono); font-size: 13px;">
+                DELIVERY TIMELINE: <strong style="color: var(--white);">3–4 Weeks</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTION 03 SCOPE -->
+    <section class="section" id="scope-opt03">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Four</div>
+          <div class="section-title">OPTION 03: CMS BRAND EXPERIENCE</div>
+        </div>
+        <div class="section-badge">CMS SCOPE</div>
+      </div>
+
+      <div class="body-text">
+        Explore the step-by-step development process and scope of work modules for the CMS Brand Experience:
+      </div>
+
+      <div class="expandable-grid one-col">
+        <!-- Includes everything from option 01 -->
+        <div class="expandable-card active" style="cursor: default;">
+          <div class="expandable-card-header" style="background: rgba(255, 255, 255, 0.02);">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">BASE MODULES</div>
+              <div class="expandable-card-title">Includes Everything from Option 01</div>
+            </div>
+          </div>
+          <div style="padding: 20px 28px 24px 28px; border-top: 1px solid var(--border);">
+            <p style="font-size: 14px; color: var(--muted); line-height: 1.6;">
+              Option 03 inherits the full planning, custom design, responsive frontend development, and rigorous QA lifecycle of Option 01.
+            </p>
+          </div>
+        </div>
+
+        <!-- Content Management Platform -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 01</div>
+              <div class="expandable-card-title">Content Management Platform</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Secure Admin Dashboard</li>
+                <li>Dynamic Content Management</li>
+                <li>Blog Management</li>
+                <li>Portfolio Management</li>
+                <li>Service Management</li>
+                <li>Team Management</li>
+                <li>Testimonials Management</li>
+                <li>Gallery Management</li>
+                <li>SEO Metadata Management</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Features -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 02</div>
+              <div class="expandable-card-title">Dashboard Features</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Add, Edit & Remove Website Content</li>
+                <li>Image & Media Management</li>
+                <li>Blog Publishing</li>
+                <li>Portfolio Updates</li>
+                <li>Contact Enquiry Management</li>
+                <li>Dashboard Access</li>
+                <li>CMS Training Session</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security & Performance -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 03</div>
+              <div class="expandable-card-title">Security & Performance</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Secure Admin Access</li>
+                <li>Performance Optimization</li>
+                <li>Database Configuration</li>
+                <li>Backup Ready Architecture</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">MODULE 04</div>
+              <div class="expandable-card-title">Deliverables & Timeline</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li>Premium Dynamic Website</li>
+                <li>Content Management Dashboard</li>
+                <li>Admin Access</li>
+                <li>Database Configuration</li>
+                <li>Source Code</li>
+                <li>Documentation</li>
+                <li>Deployment Assistance</li>
+                <li>30 Days Complimentary Support</li>
+              </ul>
+              <div style="margin-top: 16px; padding: 12px 16px; background: rgba(255, 255, 255, 0.02); border-left: 2px solid var(--red); font-family: var(--mono); font-size: 13px;">
+                DELIVERY TIMELINE: <strong style="color: var(--white);">6–8 Weeks</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY ECOSYSTEM -->
+    <section class="section" id="tech-stack">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Five</div>
+          <div class="section-title">TECHNOLOGY ECOSYSTEM</div>
+        </div>
+        <div class="section-badge red">TECH</div>
+      </div>
+
+      <div class="body-text">
+        Our technology suite guarantees premium speeds, responsive scalability, and visual animations.
+      </div>
+
+      <div class="expandable-grid">
+        <!-- Frontend Stack -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">FRONTEND</div>
+              <div class="expandable-card-title">Frontend Stack</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li><strong>Next.js</strong>: Fast production framework supporting SSR and SSG.</li>
+                <li><strong>React.js</strong>: Flexible component-based interface rendering.</li>
+                <li><strong>TypeScript</strong>: Typings for scalable and safe production builds.</li>
+                <li><strong>Tailwind CSS</strong>: Utility framework for custom premium layout design.</li>
+                <li><strong>GSAP</strong>: High performance smooth scrolling and page animations.</li>
+                <li><strong>Framer Motion</strong>: Clean state transition animations.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend Stack -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">BACKEND</div>
+              <div class="expandable-card-title">Backend (CMS Package)</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <ul class="doc-list">
+                <li><strong>Node.js</strong>: Server infrastructure runtime.</li>
+                <li><strong>Express.js</strong>: Fast and minimalistic framework for API configurations.</li>
+                <li><strong>MongoDB</strong>: Secure document database architecture.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMERCIAL TERMS -->
+    <section class="section" id="commercials">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Six</div>
+          <div class="section-title">COMMERCIAL TERMS</div>
+        </div>
+        <div class="section-badge">INVESTMENT</div>
+      </div>
+
+      <div class="body-text">
+        Milestone-linked investment structure ensures a clear, high-integrity project delivery:
+      </div>
+
+      <div class="investment-hero">
+        <div class="investment-main">
+          <div class="investment-label">COMMERCIAL TERMS</div>
+          <div class="investment-amount">50/30/20</div>
+          <div class="investment-note">Milestone Payment Flow</div>
+
+          <div style="margin-top: 24px; padding: 16px; background: rgba(237, 27, 36, 0.05); border: 1px solid var(--border);">
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.5;">
+              Project execution begins immediately upon confirmation and receipt of all branding assets. Handover is completed post final settlement.
+            </p>
+          </div>
+        </div>
+        <div class="investment-side">
+          <div style="font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+            PAYMENT SCHEDULE
+          </div>
+          
+          <div class="payment-item">
+            <div>
+              <div class="payment-title">50% Advance Payment</div>
+              <div class="payment-desc">Upon Project Confirmation.</div>
+            </div>
+            <div class="payment-pct">50%</div>
+          </div>
+
+          <div class="payment-item">
+            <div>
+              <div class="payment-title">30% Milestone Payment</div>
+              <div class="payment-desc">After Development Completion.</div>
+            </div>
+            <div class="payment-pct">30%</div>
+          </div>
+
+          <div class="payment-item">
+            <div>
+              <div class="payment-title">20% Milestone Payment</div>
+              <div class="payment-desc">Before Final Deployment & Handover.</div>
+            </div>
+            <div class="payment-pct">20%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT DEPENDENCIES & EXCLUSIONS -->
+    <section class="section" id="dependencies-exclusions">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Seven</div>
+          <div class="section-title">DEPENDENCIES & EXCLUSIONS</div>
+        </div>
+        <div class="section-badge red">CONDITIONS</div>
+      </div>
+
+      <div class="body-text">
+        To maintain project timeline and high-end results, dependencies and exclusions are defined below:
+      </div>
+
+      <div class="expandable-grid">
+        <!-- Client Dependencies -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">DEPENDENCIES</div>
+              <div class="expandable-card-title">Client Dependencies</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p style="margin-bottom: 12px; color: var(--white); font-size: 14px;">The following assets and access are required from the client:</p>
+              <ul class="doc-list">
+                <li>Brand Assets</li>
+                <li>Logo</li>
+                <li>Website Content</li>
+                <li>Images & Videos</li>
+                <li>Contact Information</li>
+                <li>Social Media Links</li>
+                <li>Domain & Hosting Access (If Available)</li>
+                <li>Timely Reviews & Approvals</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Exclusions -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">EXCLUSIONS</div>
+              <div class="expandable-card-title">Project Exclusions</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p style="margin-bottom: 12px; color: var(--white); font-size: 14px;">The following are excluded from this project scope:</p>
+              <ul class="doc-list">
+                <li>Domain Registration</li>
+                <li>Web Hosting</li>
+                <li>Premium Fonts</li>
+                <li>Premium Stock Assets</li>
+                <li>Paid APIs</li>
+                <li>Third-Party Licenses</li>
+                <li>Content Writing</li>
+                <li>Branding Services</li>
+                <li>Logo Design</li>
+                <li>Photography & Videography</li>
+                <li>Email Hosting</li>
+                <li>Google Workspace</li>
+                <li>GST (If Applicable)</li>
+                <li>Future Enhancements</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTIONAL SERVICES -->
+    <section class="section" id="optional-services">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Eight</div>
+          <div class="section-title">OPTIONAL SERVICES</div>
+        </div>
+        <div class="section-badge">ADDONS</div>
+      </div>
+
+      <div class="body-text">
+        Enhance your platform setup post-launch with our curated premium integrations:
+      </div>
+
+      <div class="expandable-card active" onclick="toggleExpand(this)">
+        <div class="expandable-card-header">
+          <div class="expandable-card-title-wrap">
+            <div class="expandable-card-id">CATALOG</div>
+            <div class="expandable-card-title">Optional Services & Add-ons</div>
+          </div>
+          <div class="expand-indicator">+</div>
+        </div>
+        <div class="expandable-card-body">
+          <div class="expandable-card-content">
+            <div class="services-table-wrap" style="margin-bottom: 24px;">
+              <table class="services-table">
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th style="text-align: right; color: var(--red);">Investment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Website Maintenance (Static)</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹5,000 / Month</td>
+                  </tr>
+                  <tr>
+                    <td>Website Maintenance (CMS)</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹10,000 / Month</td>
+                  </tr>
+                  <tr>
+                    <td>Search Engine Optimization</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">Starting from ₹15,000 / Month</td>
+                  </tr>
+                  <tr>
+                    <td>AI Chatbot Integration</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">Starting from ₹15,000</td>
+                  </tr>
+                  <tr>
+                    <td>CRM Integration</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">Starting from ₹20,000</td>
+                  </tr>
+                  <tr>
+                    <td>Booking System Integration</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">Starting from ₹15,000</td>
+                  </tr>
+                  <tr>
+                    <td>Payment Gateway Integration</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹8,000</td>
+                  </tr>
+                  <tr>
+                    <td>Email Automation</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">Starting from ₹10,000</td>
+                  </tr>
+                  <tr>
+                    <td>WhatsApp Automation</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">Starting from ₹12,000</td>
+                  </tr>
+                  <tr>
+                    <td>Analytics Setup</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹5,000</td>
+                  </tr>
+                  <tr>
+                    <td>Performance Optimization</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹8,000</td>
+                  </tr>
+                  <tr>
+                    <td>Multi-language Website</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹15,000 / Language</td>
+                  </tr>
+                  <tr>
+                    <td>Landing Page Development</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹10,000 / Page</td>
+                  </tr>
+                  <tr>
+                    <td>Additional Website Page</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">₹4,000 / Page</td>
+                  </tr>
+                  <tr>
+                    <td>API Integration</td>
+                    <td style="text-align: right; font-weight: 600; color: var(--white);">Starting from ₹10,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section class="section" id="terms">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Nine</div>
+          <div class="section-title">TERMS & CONDITIONS</div>
+        </div>
+        <div class="section-badge red">LEGAL</div>
+      </div>
+
+      <div class="body-text">
+        Please review our standard terms of cooperation. Click any card to expand details.
+      </div>
+
+      <div class="expandable-grid">
+        <!-- Term 1 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-01</div>
+              <div class="expandable-card-title">Proposal Validity</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Proposal is valid for 15 days.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 2 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-02</div>
+              <div class="expandable-card-title">Project Commencement</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Project execution begins after advance payment and receipt of all required project assets.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 3 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-03</div>
+              <div class="expandable-card-title">Timeline & Approvals</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Delivery timelines are subject to timely approvals and content submission.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 4 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-04</div>
+              <div class="expandable-card-title">Design Revisions</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Two rounds of design revisions are included. Additional revisions or change requests will be quoted separately.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 5 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-05</div>
+              <div class="expandable-card-title">Scope Exclusions</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Features outside the approved scope are chargeable.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 6 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-06</div>
+              <div class="expandable-card-title">Source Code Ownership</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Ownership of source code transfers upon full payment.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 7 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-07</div>
+              <div class="expandable-card-title">Milestone Non-Refundability</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Payments made against completed milestones are non-refundable.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 8 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-08</div>
+              <div class="expandable-card-title">Portfolio Rights</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>WebDrave reserves the right to showcase completed work in its portfolio unless restricted by NDA.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 9 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-09</div>
+              <div class="expandable-card-title">Service Exclusions</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Domain, hosting, third-party subscriptions and annual maintenance are excluded unless specifically mentioned.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Term 10 -->
+        <div class="expandable-card" onclick="toggleExpand(this)">
+          <div class="expandable-card-header">
+            <div class="expandable-card-title-wrap">
+              <div class="expandable-card-id">T-10</div>
+              <div class="expandable-card-title">Complimentary Support</div>
+            </div>
+            <div class="expand-indicator">+</div>
+          </div>
+          <div class="expandable-card-body">
+            <div class="expandable-card-content">
+              <p>Complimentary support covers bug fixes only for 30 days after delivery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCEPTANCE & CONFIRMATION -->
+    <section class="section" id="acceptance">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <div class="section-title-wrap">
+          <div class="section-part">Part Ten</div>
+          <div class="section-title">ACCEPTANCE</div>
+        </div>
+        <div class="section-badge red">CONFIRMATION</div>
+      </div>
+
+      <div class="intro-block">
+        <p>Confirmation of this proposal and release of the advance payment signifies acceptance of the scope of work, commercial terms and conditions outlined herein.</p>
+      </div>
+
+      <div style="margin-top: 40px; padding: 32px; background: var(--surface); border: 1px solid var(--border);">
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--red); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px;">
+          WEBDRAVE BRAND STATEMENT
+        </div>
+        <p style="font-family:var(--body); font-size:18px; line-height:1.6; color:var(--white); font-weight: 500;">
+          Crafting Digital Experiences That Inspire, Perform & Scale.
+        </p>
+      </div>
+
+      <!-- ACCEPT BUTTON -->
+      <div style="margin-top: 56px; text-align: center; margin-bottom: 16px;">
+        <a href="https://wa.me/916200763985?text=Hello%20WebDrave,%20I%20accept%20the%20Digital%20Experience%20Proposal!%20Let's%20get%20started." target="_blank" class="accept-btn" title="Click to accept via WhatsApp">
+          <span>YES, I ACCEPT</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+        <div style="font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 12px; letter-spacing: 0.1em;">CLICK TO SEND AUTOMATED WHATSAPP CONFIRMATION</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <img src="logo.png" alt="WebDrave Logo"
+            style="height: 32px; width: auto; object-fit: contain; display: block;">
+        </div>
+        <div style="font-family: var(--body); font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0.02em;">A Creative-Tech Agency For Modern Brands</div>
+      </div>
+      <div class="footer-center-col">
+        <svg class="footer-svg" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Viewport brackets -->
+          <path d="M 25 25 L 15 25 L 15 35" stroke="var(--border)" stroke-width="1.5" fill="none" />
+          <path d="M 175 25 L 185 25 L 185 35" stroke="var(--border)" stroke-width="1.5" fill="none" />
+          <path d="M 25 95 L 15 95 L 15 85" stroke="var(--border)" stroke-width="1.5" fill="none" />
+          <path d="M 175 95 L 185 95 L 185 85" stroke="var(--border)" stroke-width="1.5" fill="none" />
+          
+          <!-- Center crosshair -->
+          <line x1="100" y1="52" x2="100" y2="68" stroke="var(--muted2)" stroke-width="1" />
+          <line x1="92" y1="60" x2="108" y2="60" stroke="var(--muted2)" stroke-width="1" />
+          <circle cx="100" cy="60" r="1.5" fill="var(--red)" />
+          
+          <!-- Grid rules / cinematic lines -->
+          <line x1="30" y1="60" x2="80" y2="60" stroke="var(--border)" stroke-width="0.75" stroke-dasharray="2,4" />
+          <line x1="120" y1="60" x2="170" y2="60" stroke="var(--border)" stroke-width="0.75" stroke-dasharray="2,4" />
+          <line x1="100" y1="30" x2="100" y2="45" stroke="var(--border)" stroke-width="0.75" stroke-dasharray="2,4" />
+          <line x1="100" y1="75" x2="100" y2="90" stroke="var(--border)" stroke-width="0.75" stroke-dasharray="2,4" />
+          
+          <!-- Text elements (cinematic metadata look) -->
+          <text x="25" y="20" font-family="var(--mono)" font-size="7" fill="var(--muted)" letter-spacing="1">REC</text>
+          <circle cx="50" cy="17.5" r="1.5" fill="var(--red)" />
+          <text x="145" y="20" font-family="var(--mono)" font-size="7" fill="var(--muted)" letter-spacing="0.5">24 FPS</text>
+          <text x="25" y="107" font-family="var(--mono)" font-size="7" fill="var(--muted)" letter-spacing="0.5">16:9 FND</text>
+          <text x="142" y="107" font-family="var(--mono)" font-size="7" fill="var(--muted)" letter-spacing="0.5">ISO 400</text>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <a class="footer-link" href="https://www.webdrave.com/" target="_blank">Website</a>
+        <a class="footer-link" href="https://linktr.ee/webdrave" target="_blank">Linktree</a>
+        <a class="footer-link" href="https://www.instagram.com/webdrave/" target="_blank">Instagram</a>
+        <a class="footer-link" href="https://www.linkedin.com/company/webdrave" target="_blank">LinkedIn</a>
+      </div>
+    </footer>
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">WebDrave © 2026</div>
+      <div class="footer-bottom-text">CONFIDENTIAL - ALL RIGHTS RESERVED</div>
+    </div>
+
+  </main>
+
+  <script>
+    // Dynamic aspect-ratio preservation for browser tab favicon
+    (function() {
+      const img = new Image();
+      img.src = 'logo.png';
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const size = 64; // High-resolution square canvas
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+        
+        const imgRatio = img.width / img.height;
+        let drawWidth, drawHeight, offsetX, offsetY;
+        
+        if (imgRatio > 1) {
+          // Wide rectangular logo
+          drawWidth = size;
+          drawHeight = size / imgRatio;
+          offsetX = 0;
+          offsetY = (size - drawHeight) / 2;
+        } else {
+          // Square or tall logo
+          drawHeight = size;
+          drawWidth = size * imgRatio;
+          offsetX = (size - drawWidth) / 2;
+          offsetY = 0;
+        }
+        
+        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        const dataUrl = canvas.toDataURL('image/png');
+        
+        const faviconLink = document.querySelector('link[rel="icon"]');
+        if (faviconLink) faviconLink.href = dataUrl;
+        
+        const appleIconLink = document.querySelector('link[rel="apple-touch-icon"]');
+        if (appleIconLink) appleIconLink.href = dataUrl;
+      };
+    })();
+
+    // Smooth sidebar active state highlighting
+    const sections = document.querySelectorAll('section[id], footer');
+    const sidebarItems = document.querySelectorAll('.sidebar-item');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          sidebarItems.forEach(item => {
+            item.style.color = '';
+          });
+          const active = document.querySelector(`.sidebar-item[href="#${entry.target.id}"]`);
+          if (active) active.style.color = '#e02020';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Hamburger mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+
+    if (menuToggle && sidebar) {
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menuToggle.classList.toggle('active');
+        sidebar.classList.toggle('active');
+      });
+
+      sidebarItems.forEach(item => {
+        item.addEventListener('click', () => {
+          menuToggle.classList.remove('active');
+          sidebar.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+          menuToggle.classList.remove('active');
+          sidebar.classList.remove('active');
+        }
+      });
+    }
+
+    // Expandable cards logic (Accordion behavior per section)
+    function toggleExpand(element) {
+      const section = element.closest('.section');
+      if (section) {
+        const cards = section.querySelectorAll('.expandable-card');
+        const isActive = element.classList.contains('active');
+        cards.forEach(card => {
+          card.classList.remove('active');
+        });
+        if (!isActive) {
+          element.classList.add('active');
+        }
+      } else {
+        element.classList.toggle('active');
+      }
+    }
+
+    // Expandable section accordion logic
+    function toggleSectionAccordion(element) {
+      const parent = element.parentElement;
+      parent.classList.toggle('active');
+    }
+
+    // Intercept navigation clicks to auto-expand targeted accordions
+    sidebarItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        const targetId = item.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+          // If the target element is inside a collapsed accordion, auto-expand it
+          if (targetElement.classList.contains('section-accordion') && !targetElement.classList.contains('active')) {
+            targetElement.classList.add('active');
+          }
+
+          // Find if target is inside an accordion, expand parent
+          const parentAccordion = targetElement.closest('.section-accordion');
+          if (parentAccordion && !parentAccordion.classList.contains('active')) {
+            parentAccordion.classList.add('active');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
