@@ -1447,28 +1447,456 @@
         left: 16px;
       }
     }
+
+    /* ── DISABLE OLD SIDEBAR & MENU ── */
+    .sidebar {
+      display: none !important;
+    }
+    .menu-toggle {
+      display: none !important;
+    }
+    .main {
+      margin-left: 0 !important;
+      padding-top: 60px !important;
+    }
+
+    /* ── TOP HEADER / CHROME BAR (NEW LOOK) ── */
+    .chrome-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 1000;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chrome-bar.hide {
+      transform: translateY(-60px);
+    }
+
+    .chrome-left {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .chrome-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+    }
+
+    /* ── DESKTOP NAV DOCK (SWISHY DOCK IN HEADER) ── */
+    .desktop-nav-dock {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    .dock-slider {
+      position: absolute;
+      height: calc(100% - 8px);
+      top: 4px;
+      left: 4px;
+      background: var(--red);
+      border-radius: 100px;
+      transition: all 0.38s cubic-bezier(0.25, 1.25, 0.45, 1.15); /* swishy effect */
+      z-index: 1;
+      pointer-events: none;
+      box-shadow: 0 4px 15px rgba(237, 27, 36, 0.35);
+    }
+
+    .dock-item {
+      position: relative;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 2;
+      transition: color 0.3s ease;
+      border-radius: 100px;
+    }
+
+    .dock-item:hover {
+      color: var(--white);
+    }
+
+    .dock-item.active {
+      color: var(--white);
+    }
+
+    .chrome-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      min-width: 140px;
+    }
+
+    .chrome-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .mobile-menu-trigger-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transition: background-color 0.3s;
+      z-index: 1005;
+    }
+
+    .mobile-menu-trigger-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hamburger-icon-custom {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 20px;
+      height: 20px;
+    }
+
+    .hamburger-icon-custom span {
+      width: 18px;
+      height: 2px;
+      background-color: var(--white);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hamburger-icon-custom span:first-child {
+      transform-origin: center;
+    }
+
+    .hamburger-icon-custom.active span:nth-child(1) {
+      transform: translateY(3.5px) rotate(45deg);
+    }
+
+    .hamburger-icon-custom.active span:nth-child(2) {
+      transform: translateY(-3.5px) rotate(-45deg);
+    }
+
+    /* ── SWISHY MOBILE OVERLAY ── */
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      display: none;
+      overflow: hidden;
+    }
+
+    .mobile-menu-overlay.active {
+      display: block;
+    }
+
+    .curtain-layer {
+      position: absolute;
+      inset: 0;
+      transform: translateY(-100%);
+      transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .curtain-layer.layer-1 {
+      background: var(--red);
+      z-index: 1;
+    }
+
+    .curtain-layer.layer-2 {
+      background: var(--surface);
+      z-index: 2;
+    }
+
+    .curtain-layer.layer-3 {
+      background: var(--black);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      z-index: 3;
+    }
+
+    .mobile-menu-overlay.active .curtain-layer {
+      transform: translateY(0);
+    }
+
+    .mobile-menu-overlay.active .curtain-layer.layer-1 {
+      transition-delay: 0s;
+    }
+
+    .mobile-menu-overlay.active .curtain-layer.layer-2 {
+      transition-delay: 0.08s;
+    }
+
+    .mobile-menu-overlay.active .curtain-layer.layer-3 {
+      transition-delay: 0.16s;
+    }
+
+    /* Exit animations */
+    .mobile-menu-overlay.closing .curtain-layer {
+      transform: translateY(-100%);
+    }
+
+    .mobile-menu-overlay.closing .curtain-layer.layer-3 {
+      transition-delay: 0s;
+    }
+
+    .mobile-menu-overlay.closing .curtain-layer.layer-2 {
+      transition-delay: 0.08s;
+    }
+
+    .mobile-menu-overlay.closing .curtain-layer.layer-1 {
+      transition-delay: 0.16s;
+    }
+
+    .mobile-menu-content {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 90px 40px 40px 40px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: 0s;
+      overflow-y: auto;
+    }
+
+    .mobile-menu-overlay.active .mobile-menu-content {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.35s;
+    }
+
+    .mobile-menu-overlay.closing .mobile-menu-content {
+      opacity: 0;
+      transform: translateY(-20px);
+      transition-delay: 0s;
+      transition-duration: 0.2s;
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .menu-close-btn {
+      display: none;
+    }
+
+    .mobile-menu-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: auto 0;
+    }
+
+    .menu-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-group-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--red);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .menu-link-large {
+      font-family: var(--display);
+      font-size: 24px;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s;
+    }
+
+    .menu-link-large .num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red-dim);
+      margin-right: 8px;
+    }
+
+    .menu-link-large:hover {
+      color: var(--red);
+      transform: translateX(6px);
+    }
+
+    .mobile-menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .menu-footer-tagline {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .menu-footer-confidential {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--red);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── RESPONSIVE OVERRIDES ── */
+    @media (max-width: 1024px) {
+      .chrome-bar {
+        padding: 0 24px;
+      }
+      .chrome-center {
+        display: none;
+      }
+      .desktop-only-badge {
+        display: none;
+      }
+      .mobile-menu-trigger-btn {
+        display: flex;
+      }
+      .chrome-right {
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .menu-link-large {
+        font-size: 20px;
+      }
+      .mobile-menu-content {
+        padding: 80px 24px 30px 24px;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- TOP CHROME -->
-  <div class="chrome-bar">
+  <!-- NEW HEADER NAVBAR WITH INTEGRATED SWISHY DOCK -->
+  <header class="chrome-bar">
     <div class="chrome-left">
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <img src="logo.png" alt="WebDrave Logo"
-          style="height: 18px; width: auto; object-fit: contain; display: block;">
-      </div>
-      <span class="chrome-slash">/</span>
-      <span class="chrome-doc">DIGITAL EXPERIENCE PROPOSAL</span>
-      <span class="chrome-slash">/</span>
-      <span class="chrome-badge">● CONFIDENTIAL</span>
+      <img src="logo.png" alt="WebDrave Logo" style="height: 20px; width: auto; object-fit: contain; display: block;">
     </div>
-    <button class="menu-toggle" aria-label="Toggle Menu" id="menu-toggle">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </button>
+    
+    <div class="chrome-center">
+      <div class="desktop-nav-dock">
+        <div class="dock-slider" id="dock-slider"></div>
+        <a href="#cover" class="dock-item active">Cover</a>
+        <a href="#packages" class="dock-item">Options</a>
+        <a href="#scope-opt01" class="dock-item">Scope</a>
+        <a href="#tech-stack" class="dock-item">Tech</a>
+        <a href="#commercials" class="dock-item">Investment</a>
+        <a href="#acceptance" class="dock-item">Accept</a>
+      </div>
+    </div>
+    
+    <div class="chrome-right">
+      <span class="chrome-badge desktop-only-badge">● CONFIDENTIAL</span>
+      <!-- Mobile Custom Trigger (Hamburger icon) -->
+      <button class="mobile-menu-trigger-btn" id="mobile-menu-trigger" aria-label="Toggle Navigation Menu">
+        <div class="hamburger-icon-custom">
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- SWISHY MOBILE MENU OVERLAY (curtain drop-down) -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+    <!-- Curtain layers for staggered wave effect -->
+    <div class="curtain-layer layer-1"></div>
+    <div class="curtain-layer layer-2"></div>
+    <div class="curtain-layer layer-3"></div>
+    
+    <!-- Menu Content -->
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <img src="logo.png" alt="WebDrave Logo" style="height: 24px; width: auto; object-fit: contain;">
+      </div>
+      
+      <div class="mobile-menu-body">
+        <div class="menu-group">
+          <div class="menu-group-label">01 // Proposal Overview</div>
+          <a href="#cover" class="menu-link-large"><span class="num">00</span>Cover Page</a>
+          <a href="#packages" class="menu-link-large"><span class="num">01</span>Proposal Options</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-group-label">02 // Scope of Work</div>
+          <a href="#scope-opt01" class="menu-link-large"><span class="num">02</span>Static Experience</a>
+          <a href="#scope-opt02" class="menu-link-large"><span class="num">03</span>Immersive 3D</a>
+          <a href="#scope-opt03" class="menu-link-large"><span class="num">04</span>CMS Experience</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-group-label">03 // Commercials & Stack</div>
+          <a href="#tech-stack" class="menu-link-large"><span class="num">05</span>Tech Ecosystem</a>
+          <a href="#commercials" class="menu-link-large"><span class="num">06</span>Commercial Terms</a>
+          <a href="#dependencies-exclusions" class="menu-link-large"><span class="num">07</span>Dependencies</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-group-label">04 // Addons & Terms</div>
+          <a href="#optional-services" class="menu-link-large"><span class="num">08</span>Optional Services</a>
+          <a href="#terms" class="menu-link-large"><span class="num">09</span>Terms & Conditions</a>
+          <a href="#acceptance" class="menu-link-large"><span class="num">10</span>Acceptance</a>
+        </div>
+      </div>
+      
+      <div class="mobile-menu-footer">
+        <div class="menu-footer-tagline">WebDrave Premium Proposal</div>
+        <div class="menu-footer-confidential">● CONFIDENTIAL DOCUMENT</div>
+      </div>
+    </div>
   </div>
 
   <!-- SIDEBAR -->
@@ -2715,75 +3143,169 @@
       };
     })();
 
-    // Smooth sidebar active state highlighting
-    const sections = document.querySelectorAll('section[id], footer');
-    const sidebarItems = document.querySelectorAll('.sidebar-item');
+    // TOP HEADER DOCK & SWISHY MOBILE CURTAIN SYSTEM
+    (function() {
+      const dock = document.querySelector('.desktop-nav-dock');
+      const slider = document.getElementById('dock-slider');
+      const desktopItems = document.querySelectorAll('.desktop-nav-dock .dock-item');
+      const menuTrigger = document.getElementById('mobile-menu-trigger');
+      const menuOverlay = document.getElementById('mobile-menu-overlay');
+      const menuLinks = document.querySelectorAll('.menu-link-large');
+      const hamIcon = document.querySelector('.hamburger-icon-custom');
+      const headerBar = document.querySelector('.chrome-bar');
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          sidebarItems.forEach(item => {
-            item.style.color = '';
-          });
-          const active = document.querySelector(`.sidebar-item[href="#${entry.target.id}"]`);
-          if (active) active.style.color = '#e02020';
-        }
-      });
-    }, { threshold: 0.15 });
+      let activeItem = document.querySelector('.desktop-nav-dock .dock-item.active');
 
-    sections.forEach(s => observer.observe(s));
-
-    // Hamburger mobile menu toggle
-    const menuToggle = document.getElementById('menu-toggle');
-    const sidebar = document.querySelector('.sidebar');
-
-    if (menuToggle && sidebar) {
-      menuToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        menuToggle.classList.toggle('active');
-        sidebar.classList.toggle('active');
-      });
-
-      sidebarItems.forEach(item => {
-        item.addEventListener('click', () => {
-          menuToggle.classList.remove('active');
-          sidebar.classList.remove('active');
-        });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
-          menuToggle.classList.remove('active');
-          sidebar.classList.remove('active');
-        }
-      });
-    }
-
-    // Expandable cards logic (Accordion behavior per section)
-    function toggleExpand(element) {
-      const section = element.closest('.section');
-      if (section) {
-        const cards = section.querySelectorAll('.expandable-card');
-        const isActive = element.classList.contains('active');
-        cards.forEach(card => {
-          card.classList.remove('active');
-        });
-        if (!isActive) {
-          element.classList.add('active');
-        }
-      } else {
-        element.classList.toggle('active');
+      // Function to align the background slider with a target element
+      function alignSlider(target) {
+        if (!target || !slider) return;
+        slider.style.width = `${target.offsetWidth}px`;
+        slider.style.left = `${target.offsetLeft}px`;
       }
-    }
 
-    // Expandable section accordion logic
-    function toggleSectionAccordion(element) {
-      const parent = element.parentElement;
-      parent.classList.toggle('active');
-    }
+      // Initialize slider alignment
+      if (activeItem) {
+        setTimeout(() => alignSlider(activeItem), 150);
+      }
+
+      // Desktop Dock Hover Effects (Swishy transition)
+      desktopItems.forEach(item => {
+        item.addEventListener('mouseenter', (e) => {
+          alignSlider(e.target);
+        });
+      });
+
+      if (dock) {
+        dock.addEventListener('mouseleave', () => {
+          // Return slider to the active item when hover ends
+          if (activeItem) {
+            alignSlider(activeItem);
+          }
+        });
+      }
+
+      // Update active state in dock
+      function setActiveDockItem(targetId) {
+        let matchingItem = null;
+        
+        desktopItems.forEach(item => {
+          const href = item.getAttribute('href');
+          // Match by section or custom grouping
+          if (href === `#${targetId}` || 
+             (targetId.startsWith('scope') && href === '#scope-opt01') ||
+             (targetId === 'tech-stack' && href === '#tech-stack') ||
+             (targetId === 'dependencies-exclusions' && href === '#commercials')
+          ) {
+            item.classList.add('active');
+            matchingItem = item;
+          } else {
+            item.classList.remove('active');
+          }
+        });
+
+        if (matchingItem) {
+          activeItem = matchingItem;
+          // Align slider if mouse is not hovering the dock
+          if (dock && !dock.matches(':hover')) {
+            alignSlider(activeItem);
+          }
+        }
+      }
+
+      // Intersection Observer for scroll spy highlighting
+      const scrollSections = document.querySelectorAll('section[id]');
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveDockItem(entry.target.id);
+          }
+        });
+      }, { threshold: 0.25, rootMargin: '-10% 0px -40% 0px' });
+
+      scrollSections.forEach(sec => navObserver.observe(sec));
+
+      // Scroll direction detector for autohiding header
+      let lastScrollY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        if (!headerBar) return;
+        
+        // If mobile overlay is open, do not hide header
+        if (menuOverlay && menuOverlay.classList.contains('active')) return;
+
+        const currentScrollY = window.scrollY;
+        
+        if (currentScrollY > lastScrollY && currentScrollY > 120) {
+          // Scrolling down, hide header
+          headerBar.classList.add('hide');
+        } else {
+          // Scrolling up, show header
+          headerBar.classList.remove('hide');
+        }
+        lastScrollY = currentScrollY;
+      }, { passive: true });
+
+      // Resize listener to re-align slider on screen changes
+      window.addEventListener('resize', () => {
+        if (activeItem) {
+          alignSlider(activeItem);
+        }
+      });
+
+      // Mobile Menu Overlay Animations
+      let isTransitioning = false;
+
+      function openMobileMenu() {
+        if (isTransitioning || !menuOverlay) return;
+        isTransitioning = true;
+        menuOverlay.classList.remove('closing');
+        menuOverlay.classList.add('active');
+        if (hamIcon) hamIcon.classList.add('active');
+        
+        // Disable body scroll when menu is active
+        document.body.style.overflow = 'hidden';
+        
+        setTimeout(() => {
+          isTransitioning = false;
+        }, 600);
+      }
+
+      function closeMobileMenu() {
+        if (isTransitioning || !menuOverlay) return;
+        isTransitioning = true;
+        menuOverlay.classList.add('closing');
+        if (hamIcon) hamIcon.classList.remove('active');
+        
+        // Restore body scroll
+        document.body.style.overflow = '';
+
+        setTimeout(() => {
+          menuOverlay.classList.remove('active');
+          menuOverlay.classList.remove('closing');
+          isTransitioning = false;
+        }, 750); // Matches the curtain animation exit delay
+      }
+
+      if (menuTrigger) {
+        menuTrigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (menuOverlay && menuOverlay.classList.contains('active')) {
+            closeMobileMenu();
+          } else {
+            openMobileMenu();
+          }
+        });
+      }
+
+      // Close menu on link click
+      menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          closeMobileMenu();
+        });
+      });
+    })();
 
     // Intercept navigation clicks to auto-expand targeted accordions
-    sidebarItems.forEach(item => {
+    document.querySelectorAll('a[href^="#"]').forEach(item => {
       item.addEventListener('click', (e) => {
         const targetId = item.getAttribute('href').substring(1);
         const targetElement = document.getElementById(targetId);
