@@ -764,6 +764,96 @@
       color: rgba(20, 20, 20, 0.8);
     }
 
+    /* ── PROJECT OVERVIEW SPLIT LAYOUT ── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .overview-lead-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .overview-lead-title {
+      font-family: var(--condensed);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .overview-lead-copy {
+      font-size: 16px;
+      line-height: 1.78;
+      color: rgba(20, 20, 20, 0.86);
+      margin-bottom: 16px;
+    }
+
+    .overview-lead-copy:last-child {
+      margin-bottom: 0;
+    }
+
+    .overview-lead-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .overview-objective-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 22px 24px;
+    }
+
+    .overview-objective-box p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .overview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .overview-stack .info-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .overview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .overview-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-transform: uppercase;
+    }
+
     .expandable-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1497,12 +1587,17 @@
         padding: 60px 24px;
       }
 
+      .overview-grid,
       .card-grid,
       .expandable-grid,
       .timeline-stats,
       .signature-grid,
       .investment-hero {
         grid-template-columns: 1fr;
+      }
+
+      .overview-lead-panel {
+        padding: 28px 24px;
       }
 
       .investment-main {
@@ -1742,22 +1837,48 @@
         <div class="section-badge accent">OVERVIEW</div>
       </div>
 
-      <p class="body-text">
-        WebDrave proposes to conceptualise, design and develop a bespoke digital experience for <strong>Namah</strong>, translating its distinctive brand philosophy, spiritual heritage and premium positioning into a sophisticated digital destination.
-      </p>
-      <p class="body-text">
-        Built around the philosophy of <strong>Bespoke Divine Experience</strong>, the website will reflect Namah's commitment to creating meaningful, refined and spiritually enriching experiences. The digital platform will combine contemporary design principles with culturally inspired visual storytelling, immersive interactions, carefully crafted motion design and a seamless user experience.
-      </p>
-      <p class="body-text">
-        Rather than functioning as a conventional informational website, the platform will be designed as an extension of Namah's brand identity, allowing visitors to discover its philosophy, explore its offerings and connect with the brand through a carefully curated digital journey.
-      </p>
-      <p class="body-text">
-        The creative direction will be developed in alignment with Namah's supplied brand guidelines, including its signature wordmark, sacred flame symbolism, tilak-inspired elements and established visual language.
-      </p>
+      <div class="overview-grid">
+        <div class="overview-lead-panel">
+          <div>
+            <div class="info-card-id">BESPOKE DIGITAL DESTINATION</div>
+            <div class="overview-lead-title">Translating Namah's Philosophy Into a Refined Digital Experience</div>
+            <p class="overview-lead-copy">
+              WebDrave proposes to conceptualise, design and develop a bespoke digital experience for <strong>Namah</strong>, translating its distinctive brand philosophy, spiritual heritage and premium positioning into a sophisticated digital destination.
+            </p>
+            <p class="overview-lead-copy">
+              Built around the philosophy of <strong>Bespoke Divine Experience</strong>, the website will reflect Namah's commitment to creating meaningful, refined and spiritually enriching experiences. The digital platform will combine contemporary design principles with culturally inspired visual storytelling, immersive interactions, carefully crafted motion design and a seamless user experience.
+            </p>
+          </div>
 
-      <div class="intro-block">
-        <div class="intro-block-label">OUR OBJECTIVE</div>
-        <p>To establish a distinctive digital presence that communicates Namah's essence, elevates its brand perception and delivers an engaging experience worthy of its premium positioning.</p>
+          <div class="overview-objective-box">
+            <div class="intro-block-label">OUR OBJECTIVE</div>
+            <p>To establish a distinctive digital presence that communicates Namah's essence, elevates its brand perception and delivers an engaging experience worthy of its premium positioning.</p>
+          </div>
+        </div>
+
+        <div class="overview-stack">
+          <div class="info-card">
+            <div class="info-card-id">EXPERIENCE ARCHITECTURE</div>
+            <div class="info-card-title">Curated Digital Journey</div>
+            <p>
+              Rather than functioning as a conventional informational website, the platform will be designed as an extension of Namah's brand identity, allowing visitors to discover its philosophy, explore its offerings and connect with the brand through a carefully curated digital journey.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-id">IDENTITY ALIGNMENT</div>
+            <div class="info-card-title">Wordmark, Flame &amp; Visual Language</div>
+            <p>
+              The creative direction will be developed in alignment with Namah's supplied brand guidelines, including its signature wordmark, sacred flame symbolism, tilak-inspired elements and established visual language.
+            </p>
+            <div class="overview-tags">
+              <span class="overview-tag">Signature Wordmark</span>
+              <span class="overview-tag">Sacred Flame</span>
+              <span class="overview-tag">Tilak Elements</span>
+              <span class="overview-tag">Brand Guidelines</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
