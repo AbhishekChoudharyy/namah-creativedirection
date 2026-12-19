@@ -100,17 +100,13 @@
       justify-content: space-between;
       padding: 0 48px;
       z-index: 1000;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .chrome-bar.hide {
-      transform: translateY(-64px);
     }
 
     .chrome-left {
       display: flex;
       align-items: center;
       flex-shrink: 0;
+      min-width: 110px;
     }
 
     .chrome-center {
@@ -120,51 +116,26 @@
       flex-grow: 1;
     }
 
-    .desktop-nav-dock {
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding: 4px;
-      background: rgba(20, 28, 44, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      z-index: 2;
-    }
-
-    .dock-slider {
-      position: absolute;
-      height: calc(100% - 8px);
-      top: 4px;
-      left: 4px;
-      background: var(--ink);
-      border-radius: 100px;
-      transition: all 0.38s cubic-bezier(0.25, 1.25, 0.45, 1.15);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .dock-item {
-      position: relative;
+    .nav-moodboard-btn {
       font-family: var(--sans);
       font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 7px 16px;
-      letter-spacing: 0.03em;
-      z-index: 2;
-      transition: color 0.3s ease;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-dark);
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 8px 20px;
       border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
       white-space: nowrap;
     }
 
-    .dock-item.active,
-    .dock-item:hover {
-      color: var(--on-dark);
-    }
-
-    .desktop-nav-dock:hover .dock-item.active:not(:hover) {
-      color: var(--ink);
+    .nav-moodboard-btn:hover {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      transform: translateY(-1px);
     }
 
     .chrome-right {
@@ -176,9 +147,9 @@
     }
 
     .mobile-menu-trigger-btn {
-      display: none;
+      display: flex;
       background: transparent;
-      border: none;
+      border: 1px solid var(--border);
       cursor: pointer;
       align-items: center;
       justify-content: center;
@@ -186,6 +157,12 @@
       height: 40px;
       border-radius: 50%;
       z-index: 1005;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .mobile-menu-trigger-btn:hover {
+      border-color: var(--ink);
+      background: rgba(20, 28, 44, 0.05);
     }
 
     .hamburger-icon-custom {
@@ -310,9 +287,11 @@
 
     .mobile-menu-body {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin: auto 0;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      max-width: 1280px;
+      width: 100%;
+      margin: auto;
     }
 
     .menu-group {
@@ -1677,12 +1656,13 @@
         padding: 0 24px;
       }
 
-      .chrome-center {
-        display: none;
+      .chrome-left,
+      .chrome-right {
+        min-width: 48px;
       }
 
-      .mobile-menu-trigger-btn {
-        display: flex;
+      .mobile-menu-body {
+        grid-template-columns: 1fr 1fr;
       }
 
       .section {
@@ -1745,15 +1725,7 @@
     </div>
 
     <div class="chrome-center">
-      <div class="desktop-nav-dock">
-        <div class="dock-slider" id="dock-slider"></div>
-        <a href="#cover" class="dock-item active">Cover</a>
-        <a href="#sec-01" class="dock-item">01–04 Brand</a>
-        <a href="#sec-05" class="dock-item">05–08 Visuals</a>
-        <a href="#sec-09" class="dock-item">09–12 UX</a>
-        <a href="#sec-13" class="dock-item">13–14 Refs</a>
-        <a href="#moodboard" class="dock-item">Moodboard</a>
-      </div>
+      <a href="#moodboard" class="nav-moodboard-btn">Moodboard</a>
     </div>
 
     <div class="chrome-right">
@@ -3575,66 +3547,10 @@
     })();
 
     (function () {
-      const dock = document.querySelector('.desktop-nav-dock');
-      const slider = document.getElementById('dock-slider');
-      const desktopItems = document.querySelectorAll('.desktop-nav-dock .dock-item');
       const menuTrigger = document.getElementById('mobile-menu-trigger');
       const menuOverlay = document.getElementById('mobile-menu-overlay');
       const menuLinks = document.querySelectorAll('.menu-link-large');
       const hamIcon = document.querySelector('.hamburger-icon-custom');
-      const headerBar = document.querySelector('.chrome-bar');
-
-      let activeItem = document.querySelector('.desktop-nav-dock .dock-item.active');
-
-      function alignSlider(target) {
-        if (!target || !slider) return;
-        slider.style.width = `${target.offsetWidth}px`;
-        slider.style.left = `${target.offsetLeft}px`;
-      }
-
-      if (activeItem) setTimeout(() => alignSlider(activeItem), 150);
-
-      desktopItems.forEach(item => item.addEventListener('mouseenter', e => alignSlider(e.target)));
-      if (dock) dock.addEventListener('mouseleave', () => { if (activeItem) alignSlider(activeItem); });
-
-      const sectionToDockMap = {
-        'cover': '#cover',
-        'sec-01': '#sec-01', 'sec-02': '#sec-01', 'sec-03': '#sec-01', 'sec-04': '#sec-01',
-        'sec-05': '#sec-05', 'sec-06': '#sec-05', 'sec-07': '#sec-05', 'sec-08': '#sec-05',
-        'sec-09': '#sec-09', 'sec-10': '#sec-09', 'sec-11': '#sec-09', 'sec-12': '#sec-09',
-        'sec-13': '#sec-13', 'sec-14': '#sec-13', 'final-direction': '#sec-13',
-        'moodboard': '#moodboard'
-      };
-
-      function setActiveDockItem(id) {
-        const href = sectionToDockMap[id];
-        if (!href) return;
-        let match = null;
-        desktopItems.forEach(item => {
-          if (item.getAttribute('href') === href) { item.classList.add('active'); match = item; }
-          else item.classList.remove('active');
-        });
-        if (match) {
-          activeItem = match;
-          if (dock && !dock.matches(':hover')) alignSlider(activeItem);
-        }
-      }
-
-      const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) setActiveDockItem(entry.target.id); });
-      }, { threshold: 0.15, rootMargin: '-12% 0px -45% 0px' });
-
-      document.querySelectorAll('section[id]').forEach(sec => navObserver.observe(sec));
-
-      let lastScrollY = window.scrollY;
-      window.addEventListener('scroll', () => {
-        if (!headerBar || (menuOverlay && menuOverlay.classList.contains('active'))) return;
-        const y = window.scrollY;
-        headerBar.classList.toggle('hide', y > lastScrollY && y > 120);
-        lastScrollY = y;
-      }, { passive: true });
-
-      window.addEventListener('resize', () => { if (activeItem) alignSlider(activeItem); });
 
       let isTransitioning = false;
       function openMobileMenu() {
