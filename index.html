@@ -1710,6 +1710,44 @@
         padding: 28px 20px;
       }
     }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .chrome-bar,
+      .scroll-progress,
+      .mobile-menu-overlay,
+      .lightbox,
+      .copy-toast,
+      .full-moodboard-controls,
+      .hero-cta-ring {
+        display: none !important;
+      }
+
+      .main {
+        padding-top: 0 !important;
+      }
+
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .section {
+        padding: 40px 24px !important;
+      }
+
+      .mb-card,
+      .benchmark-card,
+      .swatch-card,
+      .full-moodboard-frame,
+      .editorial-col {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 
@@ -3458,6 +3496,7 @@
           View</button>
         <button class="btn-ghost" id="btn-all-plates" onclick="switchMoodboardView('plates')">All 30 Individual
           Plates</button>
+        <button class="btn-ghost" onclick="window.print()" style="margin-left: auto;">Download Strategy PDF ↓</button>
       </div>
 
       <div class="full-moodboard-frame" id="full-board-view"
